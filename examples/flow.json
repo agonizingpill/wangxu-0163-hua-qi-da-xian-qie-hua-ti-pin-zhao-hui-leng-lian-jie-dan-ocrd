@@ -1,0 +1,159 @@
+[
+  {
+    "action": "offer",
+    "body": {
+      "lot": "L1",
+      "farm": "西坡",
+      "cultivar": "雪山",
+      "shade": "白",
+      "styles": [
+        "婚礼"
+      ],
+      "bundles": 8,
+      "expiry": 500
+    },
+    "expect": {
+      "bundles": 8
+    }
+  },
+  {
+    "action": "offer",
+    "body": {
+      "lot": "L2",
+      "farm": "西坡",
+      "cultivar": "白荔枝",
+      "shade": "白",
+      "styles": [
+        "婚礼"
+      ],
+      "bundles": 7,
+      "expiry": 480
+    },
+    "expect": {
+      "bundles": 7
+    }
+  },
+  {
+    "action": "loadplan",
+    "body": {
+      "van": "V",
+      "farm": "西坡",
+      "city": "昆明",
+      "cutoff": 120,
+      "arrival": 260,
+      "space": 10
+    },
+    "expect": {
+      "arrival": 260
+    }
+  },
+  {
+    "action": "source",
+    "body": {
+      "request_id": "Q",
+      "city": "昆明",
+      "cultivar": "雪山",
+      "shade": "白",
+      "style": "婚礼",
+      "need": 5,
+      "minute": 80,
+      "deadline": 300
+    },
+    "expect": {
+      "lots": [
+        "L1",
+        "L2"
+      ]
+    }
+  },
+  {
+    "action": "restrict",
+    "body": {
+      "notice": "N",
+      "farm": "西坡",
+      "city": "昆明",
+      "cultivar": "雪山",
+      "barred": true,
+      "reason": "产地复核"
+    },
+    "expect": {
+      "barred": true
+    }
+  },
+  {
+    "action": "dispatch",
+    "body": {
+      "ticket": "D",
+      "request_id": "Q",
+      "lot": "L1",
+      "minute": 90
+    },
+    "error": "sale_hold"
+  },
+  {
+    "action": "dispatch",
+    "body": {
+      "ticket": "D",
+      "request_id": "Q",
+      "lot": "L2",
+      "minute": 120
+    },
+    "error": "truck_closed"
+  },
+  {
+    "action": "source",
+    "body": {
+      "request_id": "Q",
+      "city": "昆明",
+      "cultivar": "雪山",
+      "shade": "白",
+      "style": "婚礼",
+      "need": 5,
+      "minute": 92,
+      "deadline": 300
+    },
+    "expect": {
+      "lots": [
+        "L2"
+      ]
+    }
+  },
+  {
+    "action": "dispatch",
+    "body": {
+      "ticket": "D",
+      "request_id": "Q",
+      "lot": "L2",
+      "minute": 95
+    },
+    "expect": {
+      "loaded": 5
+    }
+  },
+  {
+    "action": "dispatch",
+    "body": {
+      "ticket": "D2",
+      "request_id": "Q",
+      "lot": "L2",
+      "minute": 96
+    },
+    "error": "already_dispatched"
+  },
+  {
+    "action": "source",
+    "body": {
+      "request_id": "Q2",
+      "city": "昆明",
+      "cultivar": "雪山",
+      "shade": "白",
+      "style": "婚礼",
+      "need": 5,
+      "minute": 100,
+      "deadline": 300
+    },
+    "expect": {
+      "lots": []
+    }
+  }
+]
